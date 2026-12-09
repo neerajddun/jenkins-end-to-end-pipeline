@@ -76,7 +76,7 @@ pipeline {
           
           steps {
            
-            configFileProvider([configFile(fileId: '649aee40-9f5d-483c-a96a-59e8460f8443', variable: 'MAVEN_SETTINGS')]) {
+            configFileProvider([configFile(fileId: '26695029-1195-4570-b123-542dceb960d4', variable: 'MAVEN_SETTINGS')]) {
             sh 'mvn -s $MAVEN_SETTINGS clean deploy -DskipTests'
        
         }
