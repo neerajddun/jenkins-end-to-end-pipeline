@@ -20,7 +20,7 @@ spec:
     spec:
       containers:
         - name: app-dep
-          image: 883999921903.dkr.ecr.ap-southeast-1.amazonaws.com/my-repo:latest
+          image: 092004973630.dkr.ecr.ap-southeast-1.amazonaws.com/my-repo:latest
           ports:
             - containerPort: 8080
           envFrom:
