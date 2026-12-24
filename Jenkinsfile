@@ -50,6 +50,41 @@ pipeline {
             }
         }
 
+        stage('Trivy Filesystem Scan') {
+            steps {
+                catchError(buildResult: 'UNSTABLE', stageResult: 'UNSTABLE') {
+                    sh '''
+                        trivy fs \
+                        --scanners vuln,secret,misconfig \
+                        --exit-code 1 \
+                        --severity CRITICAL \
+                        --no-progress \
+                        .
+                    '''
+                }
+            }
+
+            post {
+                always {
+                    sh '''
+                        trivy fs \
+                        --scanners vuln,secret,misconfig \
+                        --exit-code 0 \
+                        --severity HIGH,CRITICAL \
+                        --format json \
+                        --output trivy-fs-report.json \
+                        --no-progress \
+                        .
+                    '''
+
+                    archiveArtifacts(
+                        artifacts: 'trivy-fs-report.json',
+                        fingerprint: true
+                    )
+                }
+            }
+        }
+
         stage('SonarQube Scan') {
             
             steps {
