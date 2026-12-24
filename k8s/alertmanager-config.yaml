@@ -18,7 +18,7 @@ spec:
         - apiURL:
             name: slack-webhook-secret
             key: url
-          channel: "#all-myapp"
+          channel: "#all-app-dep-new"
           sendResolved: true
       emailConfigs:
         - to: neerajbijalwan96@gmail.com
